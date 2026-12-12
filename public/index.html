@@ -12,6 +12,10 @@
   <div class="container mt-5">
     <h2 class="text-center mb-4">BMI Calculator</h2>
 
+    <div id="error-alert" class="alert alert-danger d-none" role="alert">
+        Please enter positive numbers for weight and height!
+    </div>
+
     <form action="/calculate-bmi" method="POST">
       <div class="mb-3">
         <label for="weight" class="form-label">Weight (kg):</label>
@@ -26,6 +30,6 @@
       <button type="submit" class="btn btn-primary w-100">Calculate BMI</button>
     </form>
   </div>
-
+  <script src="/script.js"></script>
 </body>
 </html>
