@@ -4,7 +4,7 @@ app.use(express.json());
 const students = [{ id: 1, name: 'Aida' }];
 app.get('/', (req, res) => {
 res.send('Hello, Express!');
-});
+})
 app.get('/students', (req, res) => {
 res.json(students);
 });
