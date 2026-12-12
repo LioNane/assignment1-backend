@@ -1,0 +1,50 @@
+body {
+  background-color: #f4f6f9;
+  padding-top: 60px;
+}
+
+.calculator-box {
+  max-width: 420px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+input.form-control {
+  border-radius: 6px;
+}
+
+button.btn {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.underweight {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.normal {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.overweight {
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.obese {
+  background-color: #f8d7da;
+  color: #842029;
+}
