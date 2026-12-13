@@ -1,26 +1,29 @@
 const express = require('express');
 const app = express();
-app.use(express.json());
+app.use(express.static('public'));
+app.use(express.urlencoded({extended: true}));
 
-const students = [{ id: 1, name: 'Aida' }];
+const path = require('path');
 
 app.get('/', (req, res) => {
-    res.send('Hello, Express!');
-})
-app.get('/students', (req, res) => {
-    res.json(students);
+    res.sendFile(path.join(__dirname, 'public', 'index.html'))
 });
 
-app.post('/students', (req, res) => {
-    const { name } = req.body;
-    if (typeof name !== 'string' || !name.trim()) {
-        return res.status(400).json({
-            error: 'Name is required'
-        });
+app.post('/calculate-bmi', (req, res) => {
+    const weight = req.body.weight
+    const height = req.body.height
+
+    const bmi = weight / (height * height)
+
+    if (bmi < 18.5) {
+        res.sendFile(path.join(__dirname, 'src', 'bmi-alert.html'))
+    } else if (bmi >= 18.5 && bmi < 24.9) {
+        res.sendFile(path.join(__dirname, 'src', 'bmi-alert.html'))
+    } else if (bmi >= 25 && bmi < 29.9) {
+        res.sendFile(path.join(__dirname, 'src', 'bmi-alert.html'))
+    } else if (bmi >= 30) {
+        res.sendFile(path.join(__dirname, 'src', 'bmi-alert.html'))
     }
-    const student = { id: students.length + 1, name };
-    students.push(student);
-    res.status(201).json(student);
 });
 
 app.listen(3000);
